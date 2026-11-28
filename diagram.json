@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Kehkashan Sauda Khaiser",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": 8.2, "left": 103.2, "attrs": {} },
+    { "type": "wokwi-arduino-nano", "id": "nano", "top": 62.4, "left": 277.9, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -30.1, "left": 57.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -3.6, "left": 215, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 51.95,
+      "left": 163.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "nano:5V", "pot1:VCC", "red", [ "v67.2", "h-182.4" ] ],
+    [ "nano:A0", "pot1:SIG", "green", [ "v19.2", "h0", "v0", "h0", "v0", "h-230.4" ] ],
+    [ "nano:GND.1", "pot1:GND", "black", [ "v38.4", "h-345.6" ] ],
+    [ "led1:A", "bb1:14t.c", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:13t.c", "", [ "$bb" ] ],
+    [ "r1:2", "nano:9", "green", [ "v0", "h104.4" ] ],
+    [ "bb1:14t.d", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "nano:GND.2", "green", [ "v0", "h-28.4", "v-67.2", "h153.6" ] ],
+    [ "r1:1", "bb1:14t.d", "green", [ "v0" ] ],
+    [ "r1:1", "bb1:6t.e", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:12t.e", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
